@@ -4,6 +4,7 @@ import { Pagination } from './components/molecules/Pagination'
 import { Carousel } from './components/organisms/Carousel'
 import { Footer } from './components/organisms/Footer'
 import { Header } from './components/organisms/Header'
+import { BrandsSection } from "./features/brands/components/BrandsSection"
 import { ProductContainer } from './features/products/components/ProductContainer'
 import { getProducts } from './features/products/services/products.service'
 import type { ProductsResponse } from './features/products/types'
@@ -62,7 +63,7 @@ function App() {
 
         {isLoading && <Spinner label="Cargando productos…" />}
         {!isLoading && hasError && (
-          <p role="alert" className="text-red-700">No se pudieron cargar los productos.</p>
+          <p role="alert" className="text-red-700">No se pudeiron cargar los productos</p>
         )}
         {!isLoading && !hasError && response && (
           response.data.length > 0
@@ -72,7 +73,7 @@ function App() {
                 <ProductContainer products={response.data} />
               </>
             )
-            : <p role="status">No hay productos para mostrar.</p>
+            : <p role="status">No hay productos para mostrar</p>
         )}
 
         <Pagination
@@ -81,6 +82,8 @@ function App() {
           isLoading={isLoading}
           onPageChange={changePage}
         />
+
+        <BrandsSection />
       </main>
       <Footer />
     </div>

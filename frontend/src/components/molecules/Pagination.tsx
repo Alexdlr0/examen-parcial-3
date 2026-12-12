@@ -5,13 +5,20 @@ interface PaginationProps {
   totalPages: number
   isLoading: boolean
   onPageChange: (page: number) => void
+  ariaLabel?: string
 }
 
-export function Pagination({ page, totalPages, isLoading, onPageChange }: PaginationProps) {
+export function Pagination({
+  page,
+  totalPages,
+  isLoading,
+  onPageChange,
+  ariaLabel = "Paginación",
+}: PaginationProps) {
   
 
   return (
-    <nav aria-label="Paginación" className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+    <nav aria-label={ariaLabel} className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
       <Button disabled={isLoading || page <= 1} onClick={() => onPageChange(page - 1)}>
         Anterior
       </Button>
